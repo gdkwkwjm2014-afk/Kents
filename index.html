@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кенты флакона и их прайм</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PT Sans', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Переливающийся фон для первой страницы */
+        .gradient-bg {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #1a1a1a, #2d1b69, #6a11cb, #2575fc);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            padding: 20px;
+        }
+
+        /* Черно-белый фон для второй страницы */
+        .bw-bg {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #000000, #1a1a1a, #333333);
+            padding: 20px;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Контейнеры с содержимым */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Стили для заголовков и текста */
+        h1, h2 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 60px;
+            color: #e0e0e0;
+            max-width: 800px;
+        }
+
+        .kent-name {
+            font-size: 2.8rem;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 10px 30px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 30px 0;
+            border: 2px solid #ffd700;
+        }
+
+        .nickname {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-top: 10px;
+        }
+
+        .kent-info {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #e0e0e0;
+        }
+
+        .divider {
+            height: 5px;
+            width: 150px;
+            background: linear-gradient(to right, transparent, #ffd700, transparent);
+            margin: 30px auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #fff;
+            margin: 40px 0 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Стили для фото-блоков */
+        .photo-container {
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 5px solid #fff;
+            position: relative;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Стили для кнопок переходов */
+        .nav-button {
+            display: inline-block;
+            margin-top: 50px;
+            padding: 15px 40px;
+            background-color: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px solid #ffd700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:hover {
+            background-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Стили для контактной информации */
+        .contact {
+            font-size: 1.3rem;
+            margin-top: 10px;
+            color: #ffd700;
+        }
+
+        /* Финальный призыв */
+        .final-call {
+            font-size: 2.5rem;
+            color: #fff;
+            margin: 60px 0 30px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        /* Блок с несколькими фото */
+        .photos-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .small-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 3px solid #fff;
+        }
+
+        .small-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Инструкция по замене фото */
+        .photo-instruction {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1rem;
+            color: #ffd700;
+            max-width: 800px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .kent-name {
+                font-size: 2rem;
+            }
+            
+            .photo-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .subtitle, .kent-info {
+                font-size: 1.3rem;
+            }
+            
+            .small-photo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .photo-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .photos-row {
+                gap: 15px;
+            }
+            
+            .small-photo {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Первая страница с переливающимся фоном -->
+    <section class="gradient-bg page" id="page1">
+        <div class="container">
+            <h1>Кенты флакона<br>и их <span class="highlight">прайм</span></h1>
+            
+            <div class="divider"></div>
+            
+            <div class="subtitle">
+                Братва, которая всегда держится вместе и движется только вперёд
+            </div>
+            
+            <div class="kent-name">Анархо рай</div>
+            <div class="kent-name">Рыцарь</div>
+            
+            <div class="photo-container">
+                <!-- ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ВАШЕ ФОТО РЫЦАРЯ -->
+                <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Рыцарь">
+                <div class="photo-label">Рыцарь в полный рост</div>
+            </div>
+            
+            <div class="kent-info">
+                Мой кентишка Леф - всегда с ним двигаемся, бля буду! Тигр, руки ему целовал
+            </div>
+            
+            <!-- Блок с фото Лефа -->
+            <div class="section-title">Леф</div>
+            <div class="photo-container">
+                <!-- ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ВАШЕ ФОТО ЛЕФА -->
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Леф">
+                <div class="photo-label">Леф - всегда в движении</div>
+            </div>
+            
+            <div class="contact">@fustpussy</div>
+            
+            <a href="#page2" class="nav-button">Следующий кент →</a>
+        </div>
+    </section>
+    
+    <!-- Вторая страница с черно-белым фоном -->
+    <section class="bw-bg page" id="page2">
+        <div class="container">
+            <h2>Нэшен</h2>
+            
+            <div class="photo-container">
+                <!-- ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ВАШЕ ФОТО НЭШЕНА -->
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Нэшен">
+                <div class="photo-label">Нэшен в стиле</div>
+            </div>
+            
+            <div class="kent-info">
+                Нормальный тип, тигр (обучали его с Рыцарем). Щас уже поднялся, есть умение. Хороший парень, бля буду!
+            </div>
+            
+            <div class="contact">@staffyp</div>
+            
+            <div class="section-title">Остальные кенты</div>
+            
+            <div class="kent-info">
+                Поливали, а кто-то побрасал ☝️<br>
+                Но мы помним каждого и ценим настоящих братьев
+            </div>
+            
+            <!-- Блок с несколькими фото других кентов -->
+            <div class="photos-row">
+                <div class="small-photo">
+                    <!-- ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ФОТО КЕНТА -->
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Кент 1">
+                </div>
+                <div class="small-photo">
+                    <!-- ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ФОТО КЕНТА -->
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Кент 2">
+                </div>
+                <div class="small-photo">
+                    <!-- ЗАМЕНИТЕ ЭТУ ССЫЛКУ НА ФОТО КЕНТА -->
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Кент 3">
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="final-call">Будем возвращать прайс, братья!</div>
+            
+            <div class="signature">Флакон навсегда</div>
+            
+            <a href="#page1" class="nav-button">← Назад к Рыцарю</a>
+            
+            <!-- Инструкция по замене фото -->
+            <div class="photo-instruction">
+                <p><strong>Как заменить фото на свои:</strong></p>
+                <p>1. Найдите в коде теги &lt;img&gt; с атрибутом src="..."</p>
+                <p>2. Замените URL внутри кавычек на ссылки на ваши фото</p>
+                <p>3. Для фото с Unsplash (которые сейчас на сайте) можно использовать свои фото с телефона или из соцсетей</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Плавная прокрутка при нажатии на кнопки навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Добавляем эффект параллакса для фона при скролле
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const firstPage = document.getElementById('page1');
+            
+            // Эффект параллакса для первой страницы
+            if (firstPage) {
+                firstPage.style.backgroundPosition = `0% ${scrolled * 0.5}px`;
+            }
+        });
+        
+        // Добавляем небольшой визуальный эффект при загрузке страницы
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // Добавляем эффект появления фото при загрузке
+            const photos = document.querySelectorAll('.photo-container img, .small-photo img');
+            photos.forEach((photo, index) => {
+                photo.style.opacity = '0';
+                photo.style.transform = 'scale(0.9)';
+                photo.style.transition = 'opacity 0.8s, transform 0.8s';
+                
+                setTimeout(() => {
+                    photo.style.opacity = '1';
+                    photo.style.transform = 'scale(1)';
+                }, 300 + index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
